@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# Replace https://example.com with your actual production domain
-Sitemap: https://example.com/sitemap.xml
+Sitemap: https://nishiaitechnology-svg.github.io/nishi-ai-website/sitemap.xml

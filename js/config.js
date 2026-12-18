@@ -17,7 +17,7 @@ window.NISHI_CONFIG = {
    * Placeholder production URL used alongside sitemap.xml and robots.txt
    * until you connect your live domain.
    */
-  SITE_URL: "https://example.com",
+  SITE_URL: "https://nishiaitechnology-svg.github.io/nishi-ai-website",
 
   /**
    * Official enquiry and communication channels.
