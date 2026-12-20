@@ -230,9 +230,40 @@
       .join("");
   }
 
+  function renderSampleWebsites() {
+    const container = document.getElementById("sample-websites-grid");
+    const toggleBtn = document.getElementById("sample-websites-btn");
+    const panel = document.getElementById("sample-websites-panel");
+    if (!container || !Array.isArray(data.SAMPLE_WEBSITES)) return;
+
+    container.innerHTML = data.SAMPLE_WEBSITES.map(function (site) {
+      return (
+        '<article class="card card--interactive">' +
+        '<div class="card-icon">' + ICONS.globe + "</div>" +
+        "<h3>" + escapeHtml(site.title) + "</h3>" +
+        "<p>" + escapeHtml(site.description) + "</p>" +
+        '<div class="card-footer">' +
+        '<a class="btn btn--primary btn--sm" href="' +
+        escapeHtml(site.url) +
+        '" target="_blank" rel="noopener noreferrer">Visit Website</a>' +
+        "</div>" +
+        "</article>"
+      );
+    }).join("");
+
+    if (toggleBtn && panel) {
+      toggleBtn.addEventListener("click", function () {
+        const isExpanded = toggleBtn.getAttribute("aria-expanded") === "true";
+        toggleBtn.setAttribute("aria-expanded", String(!isExpanded));
+        panel.hidden = isExpanded;
+      });
+    }
+  }
+
   function initDataViews() {
     renderExpandableServiceCards("services-grid", data.SERVICES, "svc");
     renderSimpleCards("internship-grid", data.INTERNSHIP_DOMAINS, { alternateTeal: false });
+    renderSampleWebsites();
   }
 
   // 5. Expandable "Learn More" Sections (Services Page)

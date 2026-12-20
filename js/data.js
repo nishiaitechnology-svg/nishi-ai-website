@@ -230,5 +230,26 @@ window.NISHI_DATA = {
       ],
       ctaLabel: "Apply"
     }
+  ],
+
+  SAMPLE_WEBSITES: [
+    {
+      id: "sample-cocoa-nest",
+      title: "Cocoa Nest",
+      description: "Artisan small-batch brownie brand website.",
+      url: "https://nishiaitechnology-svg.github.io/cocoa-nest/"
+    },
+    {
+      id: "sample-chakki-hearth",
+      title: "Chakki & Hearth Spices",
+      description: "Stone-ground Indian spice store with pack-size pricing and WhatsApp ordering.",
+      url: "https://nishiaitechnology-svg.github.io/chakki-and-hearth-spices/"
+    },
+    {
+      id: "sample-fudge-theory",
+      title: "Fudge Theory",
+      description: "Handcrafted fudge brand showcase and storefront.",
+      url: "https://nishiaitechnology-svg.github.io/fudge-theory/"
+    }
   ]
 };
