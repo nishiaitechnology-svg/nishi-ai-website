@@ -1,5 +1,5 @@
 /**
- * Nishi AI Innovation and Technology — Shared UI, Theme Toggle & Data Renderer
+ * Nishi AI Innovation and Technology — Shared UI, Config & Data Renderer
  */
 (function () {
   "use strict";
@@ -16,9 +16,6 @@
     wrench: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>'
   };
 
-  const SUN_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
-  const MOON_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
-
   function escapeHtml(str) {
     return String(str)
       .replace(/&/g, "&amp;")
@@ -32,51 +29,6 @@
     return (config.LINKEDIN_URL || "").trim();
   }
 
-  // 1. Light / Dark Theme Toggle (persisted in localStorage)
-  function initThemeToggle() {
-    const btn = document.getElementById("theme-toggle");
-    const storageKey = config.THEME_STORAGE_KEY || "nishi_ai_theme";
-
-    function applyTheme(theme) {
-      const isDark = theme === "dark";
-      document.documentElement.dataset.theme = theme;
-      if (btn) {
-        btn.setAttribute("aria-pressed", String(isDark));
-        btn.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
-        btn.innerHTML = isDark ? SUN_ICON : MOON_ICON;
-      }
-    }
-
-    let saved = null;
-    try {
-      saved = localStorage.getItem(storageKey);
-    } catch (_err) {
-      saved = null;
-    }
-
-    if (saved === "dark" || saved === "light") {
-      applyTheme(saved);
-    } else {
-      const prefersDark =
-        window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-      applyTheme(prefersDark ? "dark" : "light");
-    }
-
-    if (btn) {
-      btn.addEventListener("click", function () {
-        const current = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
-        const next = current === "dark" ? "light" : "dark";
-        try {
-          localStorage.setItem(storageKey, next);
-        } catch (_err) {
-          // Ignore storage errors in restricted modes
-        }
-        applyTheme(next);
-      });
-    }
-  }
-
-  // 2. Mobile Navigation Drawer
   function initMobileNav() {
     const toggle = document.getElementById("nav-toggle");
     const mobileMenu = document.getElementById("nav-mobile");
@@ -299,126 +251,7 @@
     });
   }
 
-  // 7. Home Conversion Contact Form Validation & Submission
-  function initHomeContactForm() {
-    const form = document.getElementById("home-contact-form");
-    if (!form) return;
-
-    const endpoint = (config.FORMSPREE_ENDPOINT || "").trim();
-    const isConfigured =
-      Boolean(endpoint) &&
-      endpoint !== "REPLACE_WITH_YOUR_FORMSPREE_ENDPOINT" &&
-      /^https?:\/\/.+/i.test(endpoint);
-
-    const statusBanner = document.getElementById("home-form-status");
-    const submitBtn = document.getElementById("home-submit-btn");
-    const nameInput = document.getElementById("lead-name");
-    const contactInput = document.getElementById("lead-contact");
-    const serviceSelect = document.getElementById("lead-service");
-    const messageInput = document.getElementById("lead-message");
-
-    function showStatus(type, msg) {
-      statusBanner.className = "status-banner status-banner--" + type;
-      statusBanner.textContent = msg;
-      statusBanner.hidden = false;
-    }
-
-    function setError(input, errId, msg) {
-      const errEl = document.getElementById(errId);
-      if (msg) {
-        input.setAttribute("aria-invalid", "true");
-        if (errEl) errEl.textContent = msg;
-      } else {
-        input.removeAttribute("aria-invalid");
-        if (errEl) errEl.textContent = "";
-      }
-    }
-
-    function isValidEmailOrPhone(val) {
-      const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
-      const digits = val.replace(/[\s\-()+]/g, "");
-      const isPhone = /^\d{7,15}$/.test(digits);
-      return isEmail || isPhone;
-    }
-
-    form.addEventListener("submit", async function (e) {
-      e.preventDefault();
-      statusBanner.hidden = true;
-
-      const name = nameInput.value.trim();
-      const contact = contactInput.value.trim();
-      const service = serviceSelect.value.trim();
-      const message = messageInput.value.trim();
-
-      let firstInvalid = null;
-
-      if (name.length < 2) {
-        setError(nameInput, "lead-name-error", "Please enter your full name.");
-        firstInvalid = firstInvalid || nameInput;
-      } else {
-        setError(nameInput, "lead-name-error", "");
-      }
-
-      if (!isValidEmailOrPhone(contact)) {
-        setError(contactInput, "lead-contact-error", "Please enter a valid work email or phone number.");
-        firstInvalid = firstInvalid || contactInput;
-      } else {
-        setError(contactInput, "lead-contact-error", "");
-      }
-
-      if (!service) {
-        setError(serviceSelect, "lead-service-error", "Please select a service.");
-        firstInvalid = firstInvalid || serviceSelect;
-      } else {
-        setError(serviceSelect, "lead-service-error", "");
-      }
-
-      if (message.length < 5) {
-        setError(messageInput, "lead-message-error", "Please enter a short description of what you need.");
-        firstInvalid = firstInvalid || messageInput;
-      } else {
-        setError(messageInput, "lead-message-error", "");
-      }
-
-      if (firstInvalid) {
-        firstInvalid.focus();
-        return;
-      }
-
-      if (!isConfigured) {
-        showStatus(
-          "warning",
-          "Contact form endpoint is not configured yet. Please use the Contact us on LinkedIn button to reach us directly."
-        );
-        return;
-      }
-
-      submitBtn.disabled = true;
-      submitBtn.textContent = "Sending...";
-
-      try {
-        const res = await fetch(endpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({ name: name, contact: contact, service: service, message: message })
-        });
-        if (res.ok) {
-          showStatus("success", "Thank you! Your consultation request has been sent.");
-          form.reset();
-        } else {
-          showStatus("error", "Could not send your request right now. Please try again or contact us on LinkedIn.");
-        }
-      } catch (_err) {
-        showStatus("error", "Network error while sending. Please try again or contact us on LinkedIn.");
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "Book a Free Consultation";
-      }
-    });
-  }
-
   document.addEventListener("DOMContentLoaded", function () {
-    initThemeToggle();
     initMobileNav();
     initYear();
     initConfigHydration();
@@ -427,6 +260,5 @@
     renderInternship();
     initLearnMore();
     initReveal();
-    initHomeContactForm();
   });
 })();
