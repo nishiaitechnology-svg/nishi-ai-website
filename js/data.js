@@ -94,6 +94,14 @@ window.NISHI_DATA = {
       image: "assets/project-fudge-theory.webp",
       alt: "Home page preview of the Fudge Theory website",
       url: "https://nishiaitechnology-svg.github.io/fudge-theory/"
+    },
+    {
+      id: "proj-coffee-shop",
+      title: "Kōri Matcha",
+      description: "Website design for a matcha and coffee shop.",
+      image: "assets/project-coffee-shop.webp",
+      alt: "Home page preview of the Kōri Matcha website",
+      url: "https://nishiaitechnology-svg.github.io/coffee-shop/"
     }
   ],
 
